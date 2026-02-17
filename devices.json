@@ -1,0 +1,30 @@
+[
+    {
+        "ip": "192.168.1.1",
+        "mac": "1c:fd:08:77:1f:40",
+        "hostname": "Unknown",
+        "brand": "Router (TP-Link)",
+        "threat": "SAFE"
+    },
+    {
+        "ip": "192.168.1.104",
+        "mac": "e0:d5:5e:91:ed:08",
+        "hostname": "Unknown",
+        "brand": "Samsung Device",
+        "threat": "SUSPICIOUS"
+    },
+    {
+        "ip": "192.168.1.111",
+        "mac": "00:50:83:10:b7:b6",
+        "hostname": "Unknown",
+        "brand": "Intel Device",
+        "threat": "SAFE"
+    },
+    {
+        "ip": "192.168.1.170",
+        "mac": "00:21:0e:01:a5:18",
+        "hostname": "Unknown",
+        "brand": "Router / Network Device",
+        "threat": "SAFE"
+    }
+]

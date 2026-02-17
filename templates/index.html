@@ -1,0 +1,163 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Auto refresh every 5 seconds -->
+<meta http-equiv="refresh" content="5">
+
+<title>GhostTrace Intrusion Detection Dashboard</title>
+
+<style>
+
+/* Background */
+body {
+    background-color: #000000;
+    color: #00ff00;
+    font-family: Consolas, monospace;
+    margin: 0;
+    padding: 0;
+}
+
+/* Header */
+header {
+    background-color: #050505;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 2px solid #00ff00;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+header p {
+    margin: 5px;
+}
+
+/* Container */
+.container {
+    padding: 20px;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+/* Table Header */
+th {
+    background-color: #111111;
+    color: #00ff00;
+    border: 1px solid #00ff00;
+    padding: 12px;
+}
+
+/* Table Cells */
+td {
+    border: 1px solid #00ff00;
+    padding: 10px;
+}
+
+/* Hover effect */
+tr:hover {
+    background-color: #002200;
+}
+
+/* Threat colors */
+.safe {
+    color: #00ff00;
+    font-weight: bold;
+}
+
+.suspicious {
+    color: yellow;
+    font-weight: bold;
+}
+
+.highrisk {
+    color: red;
+    font-weight: bold;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 10px;
+    margin-top: 20px;
+    border-top: 1px solid #00ff00;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>GhostTrace Intrusion Detection System</h1>
+    <p>Real-Time Network Monitoring Dashboard</p>
+</header>
+
+<div class="container">
+
+    <h2>Connected Devices</h2>
+
+    <table>
+
+        <tr>
+            <th>IP Address</th>
+            <th>MAC Address</th>
+            <th>Device Brand</th>
+            <th>Device Name</th>
+            <th>Threat Level</th>
+        </tr>
+
+        {% for device in devices %}
+
+        <tr>
+
+            <td>{{ device.ip }}</td>
+
+            <td>{{ device.mac }}</td>
+
+            <td>{{ device.brand }}</td>
+
+            <td>{{ device.hostname }}</td>
+
+            <td class="
+                {% if device.threat == 'SAFE' %}
+                    safe
+                {% elif device.threat == 'SUSPICIOUS' %}
+                    suspicious
+                {% else %}
+                    highrisk
+                {% endif %}
+            ">
+                {{ device.threat }}
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+<footer>
+    GhostTrace IDS | Cybersecurity Project | Yuvanandhini
+</footer>
+
+</body>
+
+</html>
